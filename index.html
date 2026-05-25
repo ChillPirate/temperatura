@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperatura</title>
+</head>
+<body>
+
+    <h1>Temperatura</h1>
+    <hr>
+    <br><br>
+
+    <button onclick="ispod()">Da li je ispod nule</button>
+    <button onclick="temp()">Ispis brojeva od 0 do temperature</button>
+    <button onclick="prebroj()">Prebroj temperature iznad 20</button>
+    <button onclick="opseg()">Temperatura realnog opsega</button>
+    
+    <br><br>
+
+    <div id="ispis"></div>
+
+    <br><br>
+    <p id="poruka"></p>
+
+
+
+
+    <script>
+        function ispod(){
+        let temp = prompt("Unesite temperaturu: ");
+        if (temp < 0) {
+            document.getElementById("ispis").innerHTML = "Temperatura je manja od nule ";
+        }
+        else if (temp > 0) {
+            document.getElementById("ispis").innerHTML = "Temperatura je veca od nule "; 
+        }
+        };
+        </script>
+
+<script>
+        function opseg(){
+            let temp;
+            do { 
+              temp = prompt("Unesite temperaturu realnog opsega"); 
+              if (temp < -50 || temp > 50) {
+                alert("Unesite temperaturu u opsegu od -50 do 50");
+              }
+            } while (temp < -50 || temp > 50);
+            document.getElementById("ispis").innerHTML = "Temperatura je: " + temp;
+        }
+    </script>
+
+    <script>
+            function temp(){
+                let temp = prompt("Unesite temperaturu");
+                for(let i = 0; i <= temp; i++)
+            {
+            document.getElementById("ispis").innerHTML += i;        
+            document.getElementById("ispis").innerHTML += " ";       
+            }
+        
+            
+            }
+    </script>
+
+    <script>
+        function prebroj(){
+            let N = prompt("Unesite temperaturu:");
+            let broj = 0;
+            let i = 21;
+            while (i < N) {
+                document.getElementById("ispis").innerHTML += i;
+                document.getElementById("ispis").innerHTML += " ";
+                broj++;
+                i++;        
+            }
+            document.getElementById("poruka").innerHTML = "Broj elemenata je: " + broj; 
+            broj = 0;
+            i = 21;
+        }
+    </script>
+
+</body>
+</html>
